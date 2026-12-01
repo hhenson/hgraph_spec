@@ -157,6 +157,24 @@ invalid. Write 7 at position 1. The selection now reads 7. The removed
 position can still be inspected through the parent's removal observation in
 the truncation cycle. A live position selection follows the current extent.
 
+## LIST-MAP-EMPTY — TS-9, TS-32
+
+Map a child that doubles its input over an initially unpublished growing
+list. Observe the result at the end of each cycle.
+
+| Cycle | Source action | Result value | Valid | Modified | Result delta |
+|---|---|---|---|---|---|
+| 0 | No publication | nil | false | false | nil |
+| 1 | Publish an empty list | `[]` | true | true | Empty positional changes |
+| 2 | Request length zero again | `[]` | true | false | nil |
+| 3 | Publish `[2, 3]` | `[4, 6]` | true | true | Modified 0: 4 and 1: 6, size 2 |
+| 4 | Truncate to length zero | `[]` | true | true | Removed 0 and 1, size 0 |
+| 5 | Invalidate the empty list | nil | false | false | nil |
+| 6 | Invalidate again | nil | false | false | nil |
+| 7 | Publish an empty list | `[]` | true | true | Empty positional changes |
+
+The result also notifies consumers when it becomes invalid at cycle 5.
+
 ## LIST-MAP-SINK — GRF-18, GRF-23
 
 Map a sink over a growing list. Give each started child a distinct identity
