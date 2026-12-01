@@ -223,6 +223,32 @@ supported recovery.
 | `same(REF<TS<i64>>, TS<i64>)` | wires: the first argument binds `T` to `TS<i64>` with its reference removed, and the second is the same type |
 | `same(TS<i64>, TS<f64>)` | fails: the second argument does not match the bound `T` |
 
+## WIRE-REDUCE-REF-ZERO — WIR-7, WIR-8, TS-17
+
+*An ordered reduction's zero binds its value type, not its reference type.*
+
+**Setup.** An ordered reduction over `TSD<i64, TS<i64>>` uses addition with
+accumulator and result type `V`, and takes an explicit zero. A selector
+publishes `REF<TS<i64>>`, designating a left source when false and a right
+source when true. At cycle 0 the dictionary is `{0: 1, 1: 2}`, the left and
+right sources are `100` and `1_000`, and the selector is false. At cycle 1 the
+selector becomes true; the other inputs remain valid and unchanged.
+
+| Question | Answer |
+|---|---|
+| What `V` binds from the zero | `TS<i64>` |
+| The reduction's result type | `TS<i64>` |
+| What the zero observes | The selected source's value, including after the reference changes |
+
+| Cycle | Selected zero | Reduction publication |
+|---|---|---|
+| 0 | `100` | `103` |
+| 1 | `1_000` | `1_003` |
+
+**Why.** WIR-7 removes the reference when the zero argument binds `V`; WIR-8
+makes the value-typed zero follow the reference. TS-17 re-binds that input
+when the selector changes its designation.
+
 ## WIRE-BUNDLE-IDENTITY — WIR-15, WIR-17
 
 *Fields decide, unless both bundles are named.*
