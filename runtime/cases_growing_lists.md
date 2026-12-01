@@ -174,6 +174,10 @@ list. Observe the result at the end of each cycle.
 | 7 | Publish an empty list | `[]` | true | true | Empty positional changes |
 
 The result also notifies consumers when it becomes invalid at cycle 5.
+If the source is invalidated at cycle 4 while it still contains `[2, 3]`,
+the map retires both children and notifies consumers of an invalid result
+with no public delta. The next empty source publication gives the same
+observations as cycle 1.
 
 ## LIST-MAP-SINK — GRF-18, GRF-23
 
