@@ -870,6 +870,12 @@ Rules
   again ticks that position. The tick and the presence of a size change
   are separate observations. See the
   [growing list cases](cases_growing_lists.md#list-empty-publication--ts-9-ts-32).
+  A positional map over growing lists initializes its result to an empty list
+  when the longest mapped input has length zero and at least one mapped input
+  holds a valid empty list. An unpublished input contributes no empty publication.
+  When no mapped positions remain and all mapped inputs are invalid, a
+  previously published result is invalidated and consumers are notified.
+  See the [positional map trace](cases_growing_lists.md#list-map-empty--ts-9-ts-32).
 
 - **TS-33** A `TS<Optional<T>>` publication is either a payload or explicit
   null. Both make it valid and modified and notify consumers. Silence retains
