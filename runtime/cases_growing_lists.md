@@ -179,6 +179,32 @@ the map retires both children and notifies consumers of an invalid result
 with no public delta. The next empty source publication gives the same
 observations as cycle 1.
 
+## LIST-MAP-RETARGET — TS-14, TS-17, TS-32
+
+Map a child that negates its input over a growing-list input that follows a
+REF. List A holds `[2, 3]` and list B holds `[10, 20]`, both published at
+cycle 0. Neither ticks except where a row says so. Observe the result at the
+end of each cycle.
+
+| Cycle | Selector | Publication | Result value | Valid | Modified | Result delta |
+|---|---|---|---|---|---|---|
+| 0 | A | A and B as above | `[-2, -3]` | true | true | Modified 0: -2 and 1: -3, size 2 |
+| 1 | B | — | `[-10, -20]` | true | true | Modified 0: -10 and 1: -20 |
+| 2 | B again | — | `[-10, -20]` | true | false | nil |
+
+At cycle 1 the input moves to a valid list it did not show before the cycle
+and is sampled (TS-14): every valid position reads modified, so every child
+recomputes although B did not tick. A position that did not tick in B still
+follows B; it does not keep the result computed from A.
+
+The same holds when the retarget cycle also carries a tick. If B publishes
+11 at position 0 at cycle 1, the result at cycle 1 is `[-11, -20]` with both
+positions in the delta: the tick does not narrow the sample. If A publishes 4
+at position 1 at cycle 1, the result is still `[-10, -20]`; a tick in the
+list being left is not observed. With B still selected, a later tick of 12 at
+position 0 at cycle 2 gives `[-12, -20]` with only position 0 in the delta.
+A fixed-size list input gives the same trace.
+
 ## LIST-MAP-SINK — GRF-18, GRF-23
 
 Map a sink over a growing list. Give each started child a distinct identity
