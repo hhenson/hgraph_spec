@@ -203,7 +203,10 @@ positions in the delta: the tick does not narrow the sample. If A publishes 4
 at position 1 at cycle 1, the result is still `[-10, -20]`; a tick in the
 list being left is not observed. With B still selected, a later tick of 12 at
 position 0 at cycle 2 gives `[-12, -20]` with only position 0 in the delta.
-A fixed-size list input gives the same trace.
+A fixed-size list input gives the same values, modified positions and
+deltas, except that its delta at cycle 0 holds only the two modified
+positions: a fixed list already has size 2, so no size change is reported
+(TS-32).
 
 ## LIST-MAP-SINK — GRF-18, GRF-23
 

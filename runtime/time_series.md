@@ -358,10 +358,12 @@ all valid.
 
 A sampled valid input reports the sampling time; its producer keeps its own
 time. A sampled scalar's delta is its value; a collection reports its valid
-children's sampled deltas. Sampling descends through valid children, so a
-reader that works position by position over a list input (a map) treats every
-valid position as modified in the cycle the input is sampled, whether or not
-the new list also ticked in that cycle (LIST-MAP-RETARGET). An invalid
+children's sampled deltas. Sampling descends through valid children. When a list input moves between
+two distinct whole-list targets, a reader that works position by position (a
+map) treats every valid position as modified in the cycle the input is
+sampled, whether or not the new list also ticked in that cycle
+(LIST-MAP-RETARGET). A fixed list that keeps some position bindings (TS-25)
+samples only the positions whose targets changed. An invalid
 target reads unmodified with time *never* and contributes no sampled delta, recursively.
 It inherits neither the previous binding's time nor the sampling time.
 The one exception is a set or dictionary input moved off a valid target:
