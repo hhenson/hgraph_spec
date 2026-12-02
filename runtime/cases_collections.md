@@ -244,6 +244,25 @@ restoration returns that value and time. The final added and removed sets are
 empty. The dictionary has still ticked. Remove at 2 and insert X=9 at 3:
 this is a new child.
 
+A restoration may itself write a value. The key is then live when the
+evaluation ends carrying that write, so the completed evaluation reports it
+modified exactly as a single final write does: the removal withdrew the
+child's modification record for this evaluation, and the restoring write
+re-establishes it even though the child's time already covers the window.
+Removed keys are empty. A key that was not live when the evaluation began and
+is restored after an erase is also reported added.
+
+In one producer evaluation:
+
+| Case | Producer operations, in order | Final live child | Added keys | Removed keys | Final delta |
+|---|---|---|---|---|---|
+| New key | write N=1, remove N, write N=2 | N=2 | {N} | {} | `{removed: {}, modified: {N: 2}}` |
+| Held key | remove H, write H=11, remove H, write H=12 | H=12 | {} | {} | `{removed: {}, modified: {H: 12}}` |
+
+The held key starts the evaluation live from an earlier cycle. Both rows tick
+the dictionary; the retained child is the same child throughout, and the last
+write supplies its value and time.
+
 
 ## Direct collection clear
 
