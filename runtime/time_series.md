@@ -867,6 +867,11 @@ Rules
   position invalidates its child and preserves the other positions.
   A list that finishes invalid has no public delta (TS-2, TS-7), even
   when its extent changed or a position was cleared.
+  The positions that lost their value in the cycle remain readable as the
+  list's removed positions until the end of that cycle, whether or not the
+  list finishes valid. Every input that shows the list reads the same
+  positions, whether bound directly, through a REF or through a forwarding
+  endpoint.
   A truncated child remains readable through the end of the cycle and
   returns with its value and time if restored during that cycle (GRF-25).
   Writing a complete empty growing list or explicitly requesting length zero

@@ -102,7 +102,8 @@ observes that transition. An active input can wake its consumer at those
 steps. The public parent value and delta both read nil. Step 10 stays
 invalid. A fresh growing list resized directly from zero to two without
 writing any position also has length two and the observations of step 10.
-Its extent changed while it was already invalid.
+Its extent changed while it was already invalid. At step 9 the removed
+positions read 1 although the public delta is nil.
 
 Alternatively, follow step 9 by writing 30 at position 1. The existing
 two-position list becomes valid and partly populated, with modified
