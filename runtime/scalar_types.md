@@ -297,6 +297,10 @@ Rules
 - **VAL-18** A struct may have a field of its own type, directly or through
   other structs. Every such field is optional. Equality, hash, order and copy
   follow the whole depth of the value.
+- **VAL-19** A typed read of a set or map into a host container preserves each
+  distinct set element or map key and its associated value. If the
+  destination treats two distinct source elements or keys as equivalent,
+  the read fails and the source remains intact.
 
 
 Deferred
