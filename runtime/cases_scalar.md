@@ -1,6 +1,6 @@
 # Scalar type cases
 
-Status: proposed, following VAL-1 to VAL-18. Reasoned contract cases; this
+Status: proposed, following VAL-1 to VAL-19. Reasoned contract cases; this
 file is not an executable HGL conformance suite.
 These cases observe the value layer through nodes: a node publishes what it
 computes from its scalars and inputs.
@@ -48,6 +48,23 @@ an `any` holding a set for its order fails at that point (VAL-11).
 - An optional field left unset equals another unset field, and orders
   before any set value.
 - Values of different types are never equal: `1` and `1.0` are not equal.
+
+## SCALAR-TYPED-CONTAINER-READ — VAL-19
+
+The source set has elements `11` and `12`. The source map has entries
+`{11: "first", 12: "second"}`. A host container that compares keys by
+their tens group treats `11` and `12` as equivalent.
+
+| Read | Expected observation |
+|---|---|
+| Set into the host set | Conversion error |
+| Map into the host map | Conversion error |
+| Set into a destination that distinguishes the elements | Both `11` and `12` |
+| Map into a destination that distinguishes the keys | `11` maps to `"first"` and `12` maps to `"second"` |
+
+The last two reads use the same sources after the failed reads. With
+`21` in place of `12`, the host containers also accept both keys and
+the map returns each key with its associated value.
 
 ## SCALAR-TENOR — VAL-7
 
